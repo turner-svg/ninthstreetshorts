@@ -1,0 +1,792 @@
+:root {
+  --paper: #f3efe7;
+  --sheet: #faf8f3;
+  --obsidian: #0b0c0e;
+  --obsidian-elevated: #14161a;
+  --ink: #111214;
+  --ink-soft: #4e4d48;
+  --light-ink: #f4f0e8;
+  --light-soft: #b8b5ad;
+  --rule: rgba(17, 18, 20, 0.14);
+  --rule-strong: rgba(17, 18, 20, 0.28);
+  --rule-dark: rgba(244, 240, 232, 0.16);
+  --amber: #d6984d;
+  --amber-ink: #8f5319;
+  --max-width: 1200px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.68;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 48px);
+}
+
+.mono {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.serif {
+  font-family: "Instrument Serif", Georgia, "Times New Roman", serif;
+  font-weight: 400;
+}
+
+/* Header */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  transition: background-color 0.22s ease, border-color 0.22s ease;
+  border-bottom: 1px solid rgba(244, 240, 232, 0.12);
+  background: rgba(11, 12, 14, 0.28);
+  backdrop-filter: blur(8px);
+  color: var(--light-ink);
+}
+
+.site-header.is-solid,
+.site-header.header-dark {
+  background: rgba(11, 12, 14, 0.94);
+  border-bottom-color: var(--rule-dark);
+}
+
+.site-header.header-dark {
+  position: sticky;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64px;
+  gap: 24px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 1.32rem;
+  letter-spacing: 0.01em;
+  color: var(--light-ink);
+}
+
+.brand-mark {
+  width: 20px;
+  height: 20px;
+  border-radius: 2px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--light-soft);
+  transition: color 0.15s ease;
+}
+
+.nav-links a:hover {
+  color: var(--light-ink);
+}
+
+.nav-links .nav-role {
+  color: var(--light-ink);
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--amber);
+}
+
+/* Full-bleed Cinema Hero */
+.hero {
+  position: relative;
+  min-height: min(88vh, 860px);
+  display: flex;
+  align-items: flex-end;
+  background-color: var(--obsidian);
+  color: var(--light-ink);
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 52%;
+}
+
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(11, 12, 14, 0.58) 0%, rgba(11, 12, 14, 0.08) 28%, rgba(11, 12, 14, 0.22) 55%, rgba(11, 12, 14, 0.92) 100%),
+    linear-gradient(to right, rgba(11, 12, 14, 0.78) 0%, rgba(11, 12, 14, 0.34) 48%, rgba(11, 12, 14, 0.05) 100%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 132px 0 clamp(44px, 7vh, 80px);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 24px;
+  align-items: end;
+}
+
+.hero-main {
+  grid-column: 1 / span 8;
+}
+
+.hero-slate {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--amber);
+  margin-bottom: 18px;
+}
+
+.hero-title {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(2.85rem, 6.2vw, 5.15rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  margin: 0 0 22px;
+  color: var(--light-ink);
+  max-width: 15ch;
+}
+
+.hero-deck {
+  margin: 0 0 32px;
+  font-size: clamp(1rem, 1.3vw, 1.12rem);
+  color: var(--light-soft);
+  max-width: 50ch;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 22px;
+}
+
+.hero-aside {
+  grid-column: 10 / span 3;
+  border-top: 1px solid var(--rule-dark);
+  padding-top: 14px;
+  color: var(--light-soft);
+  font-size: 0.88rem;
+}
+
+.hero-aside-label {
+  color: var(--amber);
+  display: block;
+  margin-bottom: 6px;
+}
+
+.hero-aside-value {
+  color: var(--light-ink);
+  font-weight: 500;
+  display: block;
+}
+
+/* Sharp Editorial Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 24px;
+  border-radius: 2px;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.btn-light {
+  background: var(--light-ink);
+  color: var(--obsidian);
+}
+
+.btn-light:hover {
+  background: var(--amber);
+  color: var(--obsidian);
+}
+
+.btn-ink {
+  background: var(--ink);
+  color: var(--light-ink);
+}
+
+.btn-ink:hover {
+  background: #27292e;
+}
+
+.btn-hairline {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--rule-strong);
+}
+
+.btn-hairline:hover {
+  border-color: var(--ink);
+  background: rgba(17, 18, 20, 0.04);
+}
+
+.inline-link-light {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.78rem;
+  color: var(--light-soft);
+  border-bottom: 1px solid rgba(244, 240, 232, 0.32);
+  padding-bottom: 3px;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.inline-link-light:hover {
+  color: var(--light-ink);
+  border-bottom-color: var(--amber);
+}
+
+/* Editorial Studio Section */
+.section-studio {
+  padding: clamp(64px, 8vw, 108px) 0 clamp(48px, 6vw, 72px);
+  scroll-margin-top: 64px;
+}
+
+.editorial-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.col-index {
+  grid-column: 1 / span 4;
+  color: var(--ink-soft);
+  padding-top: 10px;
+}
+
+.col-body {
+  grid-column: 5 / span 8;
+}
+
+.statement {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(1.9rem, 3.4vw, 2.8rem);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  margin: 0 0 40px;
+  color: var(--ink);
+}
+
+.principles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px;
+  border-top: 1px solid var(--rule);
+  padding-top: 28px;
+}
+
+.principle h3 {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--amber-ink);
+  margin: 0 0 12px;
+}
+
+.principle p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.98rem;
+}
+
+/* 35mm Cinema Diptych */
+.section-diptych {
+  padding: 0 0 clamp(68px, 8vw, 112px);
+}
+
+.diptych-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.frame {
+  margin: 0;
+}
+
+.frame-image {
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: var(--obsidian);
+}
+
+.frame-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.frame figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 10px;
+  color: var(--ink-soft);
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 10px;
+}
+
+/* Open Role - Call-Sheet Editorial Layout */
+.section-role {
+  background: var(--sheet);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  padding: clamp(68px, 8vw, 108px) 0;
+  scroll-margin-top: 64px;
+}
+
+.role-sidebar {
+  grid-column: 1 / span 4;
+  position: sticky;
+  top: 92px;
+  align-self: start;
+}
+
+.role-kicker {
+  color: var(--amber-ink);
+  display: block;
+  margin-bottom: 14px;
+}
+
+.role-heading {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(2rem, 3.1vw, 2.65rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  margin: 0 0 28px;
+  color: var(--ink);
+}
+
+.ledger {
+  margin: 0 0 28px;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.ledger li {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.ledger-key {
+  color: var(--ink-soft);
+}
+
+.ledger-val {
+  font-size: 0.96rem;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.ledger-val-pay {
+  font-size: 1.06rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.ledger-val a {
+  border-bottom: 1px solid var(--rule-strong);
+  padding-bottom: 1px;
+}
+
+.ledger-val a:hover {
+  border-bottom-color: var(--ink);
+}
+
+.sidebar-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sidebar-actions .btn {
+  width: 100%;
+}
+
+.copy-status {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.74rem;
+  color: var(--amber-ink);
+  min-height: 1.3em;
+  margin-top: 2px;
+}
+
+.role-content {
+  grid-column: 6 / span 7;
+}
+
+.role-block {
+  padding: 32px 0;
+  border-top: 1px solid var(--rule);
+}
+
+.role-block:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.role-block h3 {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin: 0 0 16px;
+}
+
+.role-block p {
+  margin: 0;
+  font-size: 1.02rem;
+  color: var(--ink);
+  max-width: 62ch;
+}
+
+.role-block p a {
+  color: var(--amber-ink);
+  border-bottom: 1px solid rgba(143, 83, 25, 0.35);
+}
+
+.role-block p a:hover {
+  border-bottom-color: var(--amber-ink);
+}
+
+.role-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: 62ch;
+}
+
+.role-list li {
+  position: relative;
+  padding-left: 20px;
+  margin-bottom: 14px;
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+.role-list li:last-child {
+  margin-bottom: 0;
+}
+
+.role-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.68em;
+  width: 7px;
+  height: 1px;
+  background: var(--amber-ink);
+}
+
+/* Obsidian Studio Footer */
+.site-footer {
+  background: var(--obsidian);
+  color: var(--light-ink);
+  padding: clamp(60px, 7vw, 92px) 0 40px;
+  scroll-margin-top: 64px;
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 32px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid var(--rule-dark);
+}
+
+.footer-brand-col {
+  grid-column: 1 / span 5;
+}
+
+.footer-studio-name {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: clamp(1.9rem, 3vw, 2.5rem);
+  line-height: 1.1;
+  margin: 0 0 10px;
+  color: var(--light-ink);
+}
+
+.footer-location {
+  color: var(--amber);
+  display: block;
+  margin-bottom: 18px;
+}
+
+.footer-note {
+  margin: 0;
+  color: var(--light-soft);
+  font-size: 0.94rem;
+  max-width: 42ch;
+}
+
+.footer-contact-col {
+  grid-column: 7 / span 6;
+}
+
+.contact-ledger {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--rule-dark);
+}
+
+.contact-ledger li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--rule-dark);
+}
+
+.contact-ledger-key {
+  color: var(--light-soft);
+}
+
+.contact-ledger-val {
+  color: var(--light-ink);
+  font-size: 0.96rem;
+}
+
+.contact-ledger-val a {
+  border-bottom: 1px solid rgba(244, 240, 232, 0.25);
+  padding-bottom: 2px;
+  transition: border-color 0.15s ease;
+}
+
+.contact-ledger-val a:hover {
+  border-bottom-color: var(--amber);
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-top: 24px;
+  color: var(--light-soft);
+  font-size: 0.84rem;
+}
+
+.footer-legal {
+  display: flex;
+  gap: 24px;
+}
+
+.footer-legal a {
+  color: var(--light-soft);
+}
+
+.footer-legal a:hover {
+  color: var(--light-ink);
+}
+
+/* Legal pages */
+.legal-main {
+  padding: clamp(52px, 7vw, 88px) 0 clamp(68px, 8vw, 108px);
+}
+
+.legal-layout {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.legal-meta {
+  grid-column: 1 / span 4;
+}
+
+.legal-meta h1 {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(2.1rem, 3.6vw, 3rem);
+  line-height: 1.08;
+  margin: 12px 0 14px;
+}
+
+.legal-updated {
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+.legal-body {
+  grid-column: 6 / span 7;
+  border-top: 1px solid var(--rule-strong);
+  padding-top: 24px;
+}
+
+.legal-body h2 {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--amber-ink);
+  margin: 32px 0 10px;
+}
+
+.legal-body p {
+  margin: 0 0 16px;
+  color: var(--ink);
+  max-width: 62ch;
+}
+
+.legal-body a {
+  color: var(--amber-ink);
+  border-bottom: 1px solid rgba(143, 83, 25, 0.35);
+}
+
+.legal-body a:hover {
+  border-bottom-color: var(--amber-ink);
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .hero-main {
+    grid-column: 1 / -1;
+  }
+
+  .hero-aside {
+    grid-column: 1 / -1;
+    max-width: 360px;
+  }
+
+  .col-index,
+  .col-body,
+  .role-sidebar,
+  .role-content,
+  .footer-brand-col,
+  .footer-contact-col,
+  .legal-meta,
+  .legal-body {
+    grid-column: 1 / -1;
+  }
+
+  .role-sidebar {
+    position: static;
+    margin-bottom: 24px;
+  }
+
+  .sidebar-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .sidebar-actions .btn {
+    width: auto;
+  }
+}
+
+@media (max-width: 680px) {
+  .header-inner {
+    min-height: 58px;
+  }
+
+  .nav-links {
+    gap: 16px;
+  }
+
+  .hero {
+    min-height: 78vh;
+  }
+
+  .principles,
+  .diptych-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .sidebar-actions {
+    flex-direction: column;
+  }
+
+  .sidebar-actions .btn {
+    width: 100%;
+  }
+}
