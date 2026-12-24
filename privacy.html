@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="site-header header-dark">
+  <header class="site-header header-solid" id="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html">
         <img class="brand-mark" src="assets/favicon.svg" alt="" width="20" height="20">
@@ -19,45 +19,56 @@
       </a>
       <nav aria-label="Primary">
         <ul class="nav-links">
-          <li><a href="index.html">Studio</a></li>
-          <li><a class="nav-role" href="index.html#role">Open role</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="index.html#approach">Approach</a></li>
+          <li><a href="careers.html">Careers</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
         </ul>
       </nav>
+      <button class="nav-toggle mono" id="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer">Menu</button>
+    </div>
+    <div class="mobile-drawer" id="mobile-drawer">
+      <ul>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="index.html#approach">Approach</a></li>
+        <li><a href="careers.html">Careers</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
     </div>
   </header>
 
   <main class="legal-main">
     <div class="container">
-      <div class="legal-layout">
+      <div class="grid-12">
         <div class="legal-meta">
           <span class="mono" style="color: var(--amber-ink);">Legal</span>
           <h1>Privacy policy</h1>
-          <p class="legal-updated mono">Updated December 2026</p>
+          <p class="mono" style="color: var(--ink-faint); margin: 0;">Updated December 2026</p>
         </div>
 
         <article class="legal-body">
           <p>
-            Ninth Street Shorts respects your privacy. This policy explains what information we collect when you visit https://ninthstreetshorts.com or submit a job application by email.
+            Ninth Street Shorts respects your privacy. This policy explains what information we collect when you visit https://ninthstreetshorts.com or contact our production or recruiting desks by email.
           </p>
 
           <h2>Information we collect</h2>
           <p>
-            This website does not require account registration or sell visitor data. If you email us regarding an open role or general inquiry, we receive only the information you choose to send, such as your contact details, resume, and links to work samples.
+            This website does not require account registration or sell visitor data. If you email us regarding a production inquiry or open role, we receive only the information you choose to send, such as your contact details, project brief, resume, or links to work samples.
           </p>
 
-          <h2>How we use application materials</h2>
+          <h2>How we use submitted materials</h2>
           <p>
-            We use resumes, writing samples, and reels solely to evaluate candidates for current or future roles at Ninth Street Shorts and to communicate about hiring. We do not sell applicant information to third parties.
+            We use client inquiries solely to scope and discuss potential production engagements. We use resumes, writing samples, and directing reels solely to evaluate candidates for roles at Ninth Street Shorts. We do not sell client or applicant information to third parties.
           </p>
 
           <h2>Retention and deletion</h2>
           <p>
-            We retain recruiting correspondence only as long as needed for hiring review and recordkeeping. You may request deletion of your application materials at any time by emailing <a href="mailto:hello@ninthstreetshorts.com">hello@ninthstreetshorts.com</a>.
+            We retain business and recruiting correspondence only as long as needed for evaluation and recordkeeping. You may request deletion of your materials at any time by emailing <a href="mailto:hello@ninthstreetshorts.com">hello@ninthstreetshorts.com</a>.
           </p>
 
           <h2>Contact</h2>
           <p>
-            Questions about this policy can be directed to <a href="mailto:hello@ninthstreetshorts.com">hello@ninthstreetshorts.com</a>.
+            Questions about this policy can be sent to <a href="mailto:hello@ninthstreetshorts.com">hello@ninthstreetshorts.com</a>.
           </p>
         </article>
       </div>
@@ -75,5 +86,7 @@
       </div>
     </div>
   </footer>
+
+  <script src="main.js"></script>
 </body>
 </html>

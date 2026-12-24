@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="site-header header-dark">
+  <header class="site-header header-solid" id="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html">
         <img class="brand-mark" src="assets/favicon.svg" alt="" width="20" height="20">
@@ -19,20 +19,31 @@
       </a>
       <nav aria-label="Primary">
         <ul class="nav-links">
-          <li><a href="index.html">Studio</a></li>
-          <li><a class="nav-role" href="index.html#role">Open role</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="index.html#approach">Approach</a></li>
+          <li><a href="careers.html">Careers</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
         </ul>
       </nav>
+      <button class="nav-toggle mono" id="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer">Menu</button>
+    </div>
+    <div class="mobile-drawer" id="mobile-drawer">
+      <ul>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="index.html#approach">Approach</a></li>
+        <li><a href="careers.html">Careers</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
     </div>
   </header>
 
   <main class="legal-main">
     <div class="container">
-      <div class="legal-layout">
+      <div class="grid-12">
         <div class="legal-meta">
           <span class="mono" style="color: var(--amber-ink);">Legal</span>
           <h1>Terms of use</h1>
-          <p class="legal-updated mono">Updated December 2026</p>
+          <p class="mono" style="color: var(--ink-faint); margin: 0;">Updated December 2026</p>
         </div>
 
         <article class="legal-body">
@@ -42,12 +53,12 @@
 
           <h2>Site content</h2>
           <p>
-            All text, branding, and visual materials published on this site belong to Ninth Street Shorts unless otherwise noted and may not be republished without permission.
+            All text, branding, and visual materials published on this site belong to Ninth Street Shorts unless otherwise noted and may not be republished without written permission.
           </p>
 
-          <h2>Job applications and work samples</h2>
+          <h2>Production inquiries and job applications</h2>
           <p>
-            Job listings posted on this site are informational and do not constitute an offer of employment. Applicants retain ownership of any preexisting resumes, scripts, or reels submitted for evaluation. Please do not submit confidential third-party material you do not have permission to share.
+            Service descriptions and job postings on this site are informational and do not constitute a binding contract or offer of employment. Production engagements are governed solely by signed client agreements and NDAs. Applicants retain ownership of preexisting resumes, scripts, or reels sent for hiring review.
           </p>
 
           <h2>Contact</h2>
@@ -70,5 +81,7 @@
       </div>
     </div>
   </footer>
+
+  <script src="main.js"></script>
 </body>
 </html>
